@@ -1,0 +1,101 @@
+-- PerfectusHub - Universal Hub Loader (PLua Integrated + Multi-PlaceId Gate)
+-- Public entry: loadstring(game:HttpGet("https://raw.githubusercontent.com/perfectusmim1/PerfectusHubR/main/loader.lua"))()
+-- Zero raw game source code lives in this repository. Protected payloads are
+-- delivered server-side by PLua only after license and PlaceId verification.
+
+repeat task.wait() until game:IsLoaded()
+
+local AUTOEXEC_CODE = [[repeat task.wait() until game:IsLoaded(); loadstring(game:HttpGet("https://raw.githubusercontent.com/perfectusmim1/PerfectusHubR/main/loader.lua"))()]]
+local _ = AUTOEXEC_CODE
+
+local env = (typeof(getgenv) == "function" and getgenv()) or _G
+if typeof(env.PerfectusHub_Cleanup) == "function" then
+	pcall(env.PerfectusHub_Cleanup)
+end
+
+local CONFIG = {
+	WebsiteUrl = "https://perfectushub.vercel.app/",
+	DiscordUrl = "https://discord.gg/TaMxHp6DJX",
+	SupportedGamesUrl = "https://raw.githubusercontent.com/perfectusmim1/PerfectusHubR/main/supportedgames.lua",
+	PluaBaseUrl = env.PLUA_BASE_URL or "https://plua.vercel.app",
+	PluaHubScriptId = env.PLUA_HUB_SCRIPT_ID or "", -- Set your PLua Hub scriptId when published
+}
+
+local StarterGui = game:GetService("StarterGui")
+local function notify(title, text, duration)
+	pcall(function()
+		StarterGui:SetCore("SendNotification", {
+			Title = title,
+			Text = text,
+			Duration = duration or 6,
+		})
+	end)
+end
+
+-- 1. Load multi-PlaceId registry
+local okReg, registry = pcall(function()
+	local src = game:HttpGet(CONFIG.SupportedGamesUrl)
+	local fn = loadstring(src)
+	return fn and fn() or nil
+end)
+
+local currentPlaceId = tonumber(game.PlaceId) or 0
+local currentUniverseId = tonumber(game.GameId) or 0
+local matchedGame = nil
+
+if okReg and type(registry) == "table" and type(registry.games) == "table" then
+	for _, entry in ipairs(registry.games) do
+		local found = false
+		if type(entry.placeIds) == "table" then
+			for _, pid in ipairs(entry.placeIds) do
+				if tonumber(pid) == currentPlaceId then
+					found = true
+					break
+				end
+			end
+		end
+		if not found and entry.universeId and tonumber(entry.universeId) > 0 and tonumber(entry.universeId) == currentUniverseId then
+			found = true
+		end
+		if found then
+			matchedGame = entry
+			break
+		end
+	end
+end
+
+if matchedGame and matchedGame.status and matchedGame.status ~= "working" then
+	notify("PerfectusHub", ("%s is currently %s. Check %s"):format(matchedGame.name or "This game", matchedGame.status, CONFIG.WebsiteUrl), 8)
+	return
+end
+
+-- 2. Hand off to PLua Hub Loader (serves the authenticated Key UI + protected script payload)
+if type(CONFIG.PluaHubScriptId) == "string" and CONFIG.PluaHubScriptId ~= "" then
+	local loaderUrl = CONFIG.PluaBaseUrl:gsub("/+$", "") .. "/api/l/" .. CONFIG.PluaHubScriptId
+	local okFetch, source = pcall(function()
+		return game:HttpGet(loaderUrl)
+	end)
+	if not okFetch or type(source) ~= "string" or source == "" then
+		notify("PerfectusHub", "Could not reach license server. Try again shortly.", 7)
+		return
+	end
+	local fn, compileErr = loadstring(source)
+	if not fn then
+		notify("PerfectusHub", "Loader error: " .. tostring(compileErr), 7)
+		return
+	end
+	env._PERFECTUS_GAME_CONTEXT = {
+		slug = matchedGame and matchedGame.slug or "universal",
+		name = matchedGame and matchedGame.name or "Universal",
+		placeId = currentPlaceId,
+		universeId = currentUniverseId,
+		website = CONFIG.WebsiteUrl,
+		discord = CONFIG.DiscordUrl,
+	}
+	fn()
+else
+	local msg = matchedGame
+		and ("Detected %s, but Hub ID is not configured yet. Visit %s"):format(matchedGame.name or "supported game", CONFIG.WebsiteUrl)
+		or ("Supported games list: %s"):format(CONFIG.WebsiteUrl)
+	notify("PerfectusHub", msg, 7)
+end
