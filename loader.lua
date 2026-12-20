@@ -23,7 +23,7 @@ local CONFIG = {
 	DiscordUrl = "https://discord.gg/TaMxHp6DJX",
 	SupportedGamesUrl = "https://raw.githubusercontent.com/perfectusmim1/PerfectusHubR/main/supportedgames.lua",
 	PluaBaseUrl = env.PLUA_BASE_URL or "https://plua.vercel.app",
-	PluaHubScriptId = env.PLUA_HUB_SCRIPT_ID or "", -- Optional default PLua Hub scriptId
+	PluaHubScriptId = env.PLUA_HUB_SCRIPT_ID or "ocz2p9cvwlgpglrvyfem",
 }
 
 local StarterGui = game:GetService("StarterGui")
@@ -76,6 +76,7 @@ end
 
 -- 2. Resolve PLua scriptId (game-specific override if provided, otherwise Hub scriptId)
 local targetScriptId = (matchedGame and type(matchedGame.pluaScriptId) == "string" and matchedGame.pluaScriptId ~= "" and matchedGame.pluaScriptId)
+	or (okReg and type(registry) == "table" and type(registry.pluaHubScriptId) == "string" and registry.pluaHubScriptId ~= "" and registry.pluaHubScriptId)
 	or CONFIG.PluaHubScriptId
 
 if type(targetScriptId) == "string" and targetScriptId ~= "" then
