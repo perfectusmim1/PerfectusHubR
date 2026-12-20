@@ -6,6 +6,8 @@ return {
 	version = "1.1.0",
 	website = "https://perfectushub.vercel.app/",
 	discord = "https://discord.gg/TaMxHp6DJX",
+	pluaBaseUrl = "https://plua.vercel.app",
+	pluaHubScriptId = "ocz2p9cvwlgpglrvyfem",
 	games = {
 		{
 			slug = "roll-your-heroes",
