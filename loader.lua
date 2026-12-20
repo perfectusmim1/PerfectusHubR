@@ -95,7 +95,7 @@ if type(targetScriptId) == "string" and targetScriptId ~= "" then
 		notify("PerfectusHub", "Loader error: " .. tostring(compileErr), 7)
 		return
 	end
-	-- Expose game metadata so game scripts and feedback clients know the active context
+	-- Expose game metadata + supportedGames catalog so Hub UI shows supported games even on unsupported places
 	-- Never set _PERFECTUS_HUB_SESSION.verified here; PLua sets it after server verification.
 	env._PERFECTUS_GAME_CONTEXT = {
 		slug = matchedGame and matchedGame.slug or "universal",
@@ -105,6 +105,7 @@ if type(targetScriptId) == "string" and targetScriptId ~= "" then
 		pluaBaseUrl = baseUrl,
 		scriptId = targetScriptId,
 		keyRequired = (not matchedGame) or (matchedGame.keyRequired ~= false),
+		supportedGames = (okReg and type(registry) == "table" and type(registry.games) == "table") and registry.games or {},
 		website = CONFIG.WebsiteUrl,
 		discord = CONFIG.DiscordUrl,
 	}
