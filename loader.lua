@@ -2,6 +2,8 @@
 -- Public entry: loadstring(game:HttpGet("https://raw.githubusercontent.com/perfectusmim1/PerfectusHubR/main/loader.lua"))()
 -- Zero raw game source code lives in this repository. Protected payloads are
 -- delivered server-side by PLua only after license and PlaceId verification.
+-- PLua populates getgenv()._PERFECTUS_HUB_SESSION on verified execution:
+--   { verified = true, issuedAt = os.time(), token = <nonce>, scriptId = <scriptId>, tier = <tier>, placeId = game.PlaceId }
 
 repeat task.wait() until game:IsLoaded()
 
@@ -13,12 +15,15 @@ if typeof(env.PerfectusHub_Cleanup) == "function" then
 	pcall(env.PerfectusHub_Cleanup)
 end
 
+-- Clear any stale session before starting a fresh verification handshake
+env._PERFECTUS_HUB_SESSION = nil
+
 local CONFIG = {
 	WebsiteUrl = "https://perfectushub.vercel.app/",
 	DiscordUrl = "https://discord.gg/TaMxHp6DJX",
 	SupportedGamesUrl = "https://raw.githubusercontent.com/perfectusmim1/PerfectusHubR/main/supportedgames.lua",
 	PluaBaseUrl = env.PLUA_BASE_URL or "https://plua.vercel.app",
-	PluaHubScriptId = env.PLUA_HUB_SCRIPT_ID or "", -- Set your PLua Hub scriptId when published
+	PluaHubScriptId = env.PLUA_HUB_SCRIPT_ID or "", -- Optional default PLua Hub scriptId
 }
 
 local StarterGui = game:GetService("StarterGui")
@@ -69,9 +74,13 @@ if matchedGame and matchedGame.status and matchedGame.status ~= "working" then
 	return
 end
 
--- 2. Hand off to PLua Hub Loader (serves the authenticated Key UI + protected script payload)
-if type(CONFIG.PluaHubScriptId) == "string" and CONFIG.PluaHubScriptId ~= "" then
-	local loaderUrl = CONFIG.PluaBaseUrl:gsub("/+$", "") .. "/api/l/" .. CONFIG.PluaHubScriptId
+-- 2. Resolve PLua scriptId (game-specific override if provided, otherwise Hub scriptId)
+local targetScriptId = (matchedGame and type(matchedGame.pluaScriptId) == "string" and matchedGame.pluaScriptId ~= "" and matchedGame.pluaScriptId)
+	or CONFIG.PluaHubScriptId
+
+if type(targetScriptId) == "string" and targetScriptId ~= "" then
+	local baseUrl = tostring(CONFIG.PluaBaseUrl or ""):gsub("/+$", "")
+	local loaderUrl = baseUrl .. "/api/l/" .. targetScriptId
 	local okFetch, source = pcall(function()
 		return game:HttpGet(loaderUrl)
 	end)
@@ -84,18 +93,23 @@ if type(CONFIG.PluaHubScriptId) == "string" and CONFIG.PluaHubScriptId ~= "" the
 		notify("PerfectusHub", "Loader error: " .. tostring(compileErr), 7)
 		return
 	end
+	-- Expose game metadata so game scripts and feedback clients know the active context
+	-- Never set _PERFECTUS_HUB_SESSION.verified here; PLua sets it after server verification.
 	env._PERFECTUS_GAME_CONTEXT = {
 		slug = matchedGame and matchedGame.slug or "universal",
 		name = matchedGame and matchedGame.name or "Universal",
 		placeId = currentPlaceId,
 		universeId = currentUniverseId,
+		pluaBaseUrl = baseUrl,
+		scriptId = targetScriptId,
+		keyRequired = (not matchedGame) or (matchedGame.keyRequired ~= false),
 		website = CONFIG.WebsiteUrl,
 		discord = CONFIG.DiscordUrl,
 	}
 	fn()
 else
 	local msg = matchedGame
-		and ("Detected %s, but Hub ID is not configured yet. Visit %s"):format(matchedGame.name or "supported game", CONFIG.WebsiteUrl)
+		and ("Detected %s, but PLua Hub ID is not configured yet. Visit %s"):format(matchedGame.name or "supported game", CONFIG.WebsiteUrl)
 		or ("Supported games list: %s"):format(CONFIG.WebsiteUrl)
 	notify("PerfectusHub", msg, 7)
 end
