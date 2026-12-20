@@ -37,9 +37,9 @@ local function notify(title, text, duration)
 	end)
 end
 
--- 1. Load multi-PlaceId registry
+-- 1. Load multi-PlaceId registry (cache-busted so status updates apply immediately)
 local okReg, registry = pcall(function()
-	local src = game:HttpGet(CONFIG.SupportedGamesUrl)
+	local src = game:HttpGet(CONFIG.SupportedGamesUrl .. "?t=" .. tostring(os.time()))
 	local fn = loadstring(src)
 	return fn and fn() or nil
 end)
@@ -81,7 +81,8 @@ local targetScriptId = (matchedGame and type(matchedGame.pluaScriptId) == "strin
 
 if type(targetScriptId) == "string" and targetScriptId ~= "" then
 	local baseUrl = tostring(CONFIG.PluaBaseUrl or ""):gsub("/+$", "")
-	local loaderUrl = baseUrl .. "/api/l/" .. targetScriptId
+	-- Cache-bust so executors never reuse a cached loader or expired handshake token
+	local loaderUrl = baseUrl .. "/api/l/" .. targetScriptId .. "?t=" .. tostring(os.time())
 	local okFetch, source = pcall(function()
 		return game:HttpGet(loaderUrl)
 	end)
