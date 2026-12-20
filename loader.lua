@@ -1,9 +1,5 @@
--- PerfectusHub - Universal Hub Loader (PLua Integrated + Multi-PlaceId Gate)
+-- PerfectusHub - Universal Hub Loader
 -- Public entry: loadstring(game:HttpGet("https://raw.githubusercontent.com/perfectusmim1/PerfectusHubR/main/loader.lua"))()
--- Zero raw game source code lives in this repository. Protected payloads are
--- delivered server-side by PLua only after license and PlaceId verification.
--- PLua populates getgenv()._PERFECTUS_HUB_SESSION on verified execution:
---   { verified = true, issuedAt = os.time(), token = <nonce>, scriptId = <scriptId>, tier = <tier>, placeId = game.PlaceId }
 
 repeat task.wait() until game:IsLoaded()
 
@@ -15,15 +11,14 @@ if typeof(env.PerfectusHub_Cleanup) == "function" then
 	pcall(env.PerfectusHub_Cleanup)
 end
 
--- Clear any stale session before starting a fresh verification handshake
 env._PERFECTUS_HUB_SESSION = nil
 
 local CONFIG = {
 	WebsiteUrl = "https://perfectushub.vercel.app/",
 	DiscordUrl = "https://discord.gg/TaMxHp6DJX",
 	SupportedGamesUrl = "https://raw.githubusercontent.com/perfectusmim1/PerfectusHubR/main/supportedgames.lua",
-	PluaBaseUrl = env.PLUA_BASE_URL or "https://plua.vercel.app",
-	PluaHubScriptId = env.PLUA_HUB_SCRIPT_ID or "ocz2p9cvwlgpglrvyfem",
+	PluaBaseUrl = "https://plua.vercel.app",
+	PluaHubScriptId = "ocz2p9cvwlgpglrvyfem",
 }
 
 local StarterGui = game:GetService("StarterGui")
@@ -37,7 +32,6 @@ local function notify(title, text, duration)
 	end)
 end
 
--- 1. Load multi-PlaceId registry (cache-busted so status updates apply immediately)
 local okReg, registry = pcall(function()
 	local src = game:HttpGet(CONFIG.SupportedGamesUrl .. "?t=" .. tostring(os.time()))
 	local fn = loadstring(src)
@@ -74,14 +68,12 @@ if matchedGame and matchedGame.status and matchedGame.status ~= "working" then
 	return
 end
 
--- 2. Resolve PLua scriptId (game-specific override if provided, otherwise Hub scriptId)
 local targetScriptId = (matchedGame and type(matchedGame.pluaScriptId) == "string" and matchedGame.pluaScriptId ~= "" and matchedGame.pluaScriptId)
 	or (okReg and type(registry) == "table" and type(registry.pluaHubScriptId) == "string" and registry.pluaHubScriptId ~= "" and registry.pluaHubScriptId)
 	or CONFIG.PluaHubScriptId
 
 if type(targetScriptId) == "string" and targetScriptId ~= "" then
-	local baseUrl = tostring(CONFIG.PluaBaseUrl or ""):gsub("/+$", "")
-	-- Cache-bust so executors never reuse a cached loader or expired handshake token
+	local baseUrl = CONFIG.PluaBaseUrl
 	local loaderUrl = baseUrl .. "/api/l/" .. targetScriptId .. "?t=" .. tostring(os.time())
 	local okFetch, source = pcall(function()
 		return game:HttpGet(loaderUrl)
@@ -95,8 +87,6 @@ if type(targetScriptId) == "string" and targetScriptId ~= "" then
 		notify("PerfectusHub", "Loader error: " .. tostring(compileErr), 7)
 		return
 	end
-	-- Expose game metadata + supportedGames catalog so Hub UI shows supported games even on unsupported places
-	-- Never set _PERFECTUS_HUB_SESSION.verified here; PLua sets it after server verification.
 	env._PERFECTUS_GAME_CONTEXT = {
 		slug = matchedGame and matchedGame.slug or "universal",
 		name = matchedGame and matchedGame.name or "Universal",
