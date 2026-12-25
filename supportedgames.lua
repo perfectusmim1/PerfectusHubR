@@ -3,7 +3,7 @@
 -- Discord: https://discord.gg/TaMxHp6DJX
 
 return {
-	version = "1.4.0",
+	version = "1.5.0",
 	website = "https://perfectushub.vercel.app/",
 	discord = "https://discord.gg/TaMxHp6DJX",
 	pluaBaseUrl = "https://plua.vercel.app",
@@ -17,7 +17,7 @@ return {
 			placeNames = { [116401445503772] = "Main" },
 			status = "working", -- working | updating | patched
 			category = "RNG / RPG",
-			version = "v1.3.0",
+			version = "v1.3.2",
 			keyRequired = true,
 			description = "Full automation hub for Roll Your Heroes with Krampus Raid, Global Soul Storm Goal, Event Max-Luck Roll, Tickets Shop Auto-Reroll, Christmas Tree & Baubles, Smart Sell, Loadouts, Towers, Soulstone Trials, Gear Reroll Slot Limits, Config Share, and FPS Boost.",
 			features = {
@@ -102,7 +102,7 @@ return {
 			placeNames = { [127888232241302] = "Main" },
 			status = "working",
 			category = "Anime / Auto Battler",
-			version = "v1.1.0",
+			version = "v1.1.3",
 			keyRequired = true,
 			description = "Full automation hub for Anime Pixel Legends with Story/Infinite, Raids, Krampus, World Boss, Boss Rush, Elemental Rush, Arena, Guild Check-In, Smart Combat & Gear Abilities, Summon, Pets & Charm Capsules, Grade-Protected Gear & Awakening, Crests, Tavern, Ramen, Pixelmas, Drop Feed, Webhooks, FPS Boost, and Safety Suite.",
 			features = {
@@ -123,6 +123,29 @@ return {
 				{ category = "Drops", name = "Drop Feed & Discord Webhook", description = "Bottom-right rarity-tinted drop cards (with roll grade tags) and rate-limited Discord webhook alerts with timed reports." },
 				{ category = "Performance", name = "FPS Boost & Screen Overlays", description = "Game-specific reversible FPS boost plus White/Black Screen overlays (3D off)." },
 				{ category = "Settings", name = "Safety, Config Share & Feedback", description = "Anti AFK (20m + 18m timer), Auto Hide UI, Auto Rejoin, Server Hop, PHCFG1 Config Share, and PLua Feedback." },
+			},
+		},
+		{
+			slug = "steal-an-anime-pack",
+			name = "Steal an Anime Pack",
+			universeId = 10701622575,
+			placeIds = { 133151378618377 },
+			placeNames = { [133151378618377] = "Main" },
+			status = "working",
+			category = "Anime / Tycoon / RNG",
+			version = "v1.0.0",
+			keyRequired = true,
+			description = "Full automation hub for Steal an Anime Pack with Auto Steal Packs (17 Stages, 21 Rarities, 10 Mutations, Size/Weight filters), Event Farming, Treadmill Boost, Towers, Auto Place/Open/Sell/Lock, Summon, Craft, Trait & Grade Reroll, Upgrades, Rotating Coach Shop, Rewards, ESP, Drop Feed, Webhooks, Config Share & Reversible FPS Boost.",
+			features = {
+				{ category = "Overview", name = "Live Dashboard & Quick Actions", description = "2-column live dashboard with Active Mode, Uptime, Cash/Income/s, Speed/Gems/Souls, Progression, Coach Shop restock countdown, and 2x2 Quick Actions." },
+				{ category = "Farm", name = "Auto Steal Packs & Enemy Avoidance", description = "Tween/Walk/Teleport movement, Return Target, Enemy Avoidance modes, 17 stages, 21 rarities, 13 size tiers, 10 mutations, weight/distance filters, and priority sorting." },
+				{ category = "Farm", name = "Event Farming, Treadmill & Towers", description = "Auto Mutated Packs, Dragon Balls, Dragon Event, Shenron, Christmas Gifts, Auto Treadmill with passive Boost token responder, and Auto Tower Farm (Stage1–Stage11)." },
+				{ category = "Packs", name = "Pack Management, Smart Auto Sell & Auto Lock", description = "Auto Place (valid AnimeArea + priority), Auto Open, TimeSkip, Equip Best Units/Gear, Smart Auto Sell & Auto Lock with rarity, size, income, weight, mutation, trait & grade rules." },
+				{ category = "Summon", name = "Summon, Craft, Mutate & Trait/Grade Reroll", description = "Live Summon balances/pities, Auto Summon (Starfall/Eclipse/Moonfall + Divinity Spins), Auto Craft Spin All, Merge/Mutate, and lag-safe Trait/Grade Rerollers." },
+				{ category = "Upgrades", name = "Core Upgrades, Auras, Coaches & Rewards", description = "Keep Cash Reserve, Auto Treadmill/Base/Hatch Luck/Rebirth, Cash Auras (#1–#29), Rotating Cash Coaches (#1–#26), Daily/FreeGift/Offline/Index claimers, and 16 Active Codes." },
+				{ category = "World", name = "Pack ESP, Player ESP, Teleports & Saved Positions", description = "Customizable Pack ESP (Highlight/Tag modes + distance cap), colored Player ESP, Landmark/Stage/Player teleports, persistent Saved Position + Auto Return, and Hide Title." },
+				{ category = "Alerts", name = "Drop Feed Overlay & Discord Webhooks", description = "Customizable slide-in drop cards (position, max stack, duration, rarity/mutation filters) and rate-limited Discord Webhooks with Ping ID, Embed Color, thumbnails, and timed stat reports." },
+				{ category = "Settings", name = "Safety, FPS Boost, Config Share & Feedback", description = "In-game Feedback, Anti-AFK, Auto Hide UI, Auto Rejoin, Server Hop/Low Hop, reversible FPS Boost, White/Black Screen overlays, PHCFG1 Config Share, Interface & Config profiles." },
 			},
 		},
 	},
