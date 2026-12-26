@@ -3,7 +3,7 @@
 -- Discord: https://discord.gg/TaMxHp6DJX
 
 return {
-	version = "1.5.0",
+	version = "1.6.0",
 	website = "https://perfectushub.vercel.app/",
 	discord = "https://discord.gg/TaMxHp6DJX",
 	pluaBaseUrl = "https://plua.vercel.app",
@@ -146,6 +146,28 @@ return {
 				{ category = "World", name = "Pack ESP, Player ESP, Teleports & Saved Positions", description = "Customizable Pack ESP (Highlight/Tag modes + distance cap), colored Player ESP, Landmark/Stage/Player teleports, persistent Saved Position + Auto Return, and Hide Title." },
 				{ category = "Alerts", name = "Drop Feed Overlay & Discord Webhooks", description = "Customizable slide-in drop cards (position, max stack, duration, rarity/mutation filters) and rate-limited Discord Webhooks with Ping ID, Embed Color, thumbnails, and timed stat reports." },
 				{ category = "Settings", name = "Safety, FPS Boost, Config Share & Feedback", description = "In-game Feedback, Anti-AFK, Auto Hide UI, Auto Rejoin, Server Hop/Low Hop, reversible FPS Boost, White/Black Screen overlays, PHCFG1 Config Share, Interface & Config profiles." },
+			},
+		},
+		{
+			slug = "snipe-for-animals",
+			name = "Snipe For Animals",
+			universeId = 10776692342,
+			placeIds = { 134649509355224 },
+			placeNames = { [134649509355224] = "Main" },
+			status = "working",
+			category = "Simulator / Hunting",
+			version = "v1.0.0",
+			keyRequired = true,
+			description = "Full automation hub for Snipe For Animals with Safe Human Auto Snipe, Lucky Snipe Gate, Smart Targeting & Filters, Aim Assist (Soft/Snap), World ESP, Safe Tap AFK Dummy Training, 4-Phase Smart Cycle (Train/Hunt/Chores/Upgrade), ROI Optimizer, 7-Layer Protected Smart Auto Sell, Eggs & Hats, Gold Mine Rift, Christmas Pass, Goblin King Boss, Gun Game Arena, Top-Right Catch Drop Banners, Discord Webhooks, Config Share & 14-Target Reversible FPS Boost.",
+			features = {
+				{ category = "Overview", name = "Live Telemetry, Quick Presets & Recent Catches", description = "Real-time phase/gun/range/money/herd/rift telemetry, 4 Quick Presets (Safe Grind, Snipe + Cycle, Range Rush, Pause All), and Last 8 Catches log." },
+				{ category = "Snipe", name = "Auto Snipe & Lucky Snipe Gate", description = "Active Target readout, Safe Human / Adaptive Fast / Manual Cooldown pacing with server refusal adaptive backoff, Shooting Line pin, Auto Hold Gun, 8s WASD pause, Focus Best, Catch Best Once, and Lucky Snipe tier/mutation/size/odds/index gates." },
+				{ category = "Snipe", name = "Targeting Priority, Filters, Aim Assist & World ESP", description = "7 priority modes, stage/tier/mutation/size/odds/species filters, Auto Max Scope Zoom, Manual RMB Aim Assist (Soft/Snap + strength), Rare Target in Range alerts, and Highlight/Billboard/Range Edge ESP." },
+				{ category = "Training", name = "AFK Dummy Training & 4-Phase Smart Cycle", description = "Auto Train Dummy with safe tap-button AFK Boost, stage/points stop targets, reserve-protected Dummy Upgrades, 4-phase Smart Cycle (Train First / Hunt First / Chores First), 5 event preemption gates, phase-aware trails, and ROI Progression Optimizer." },
+				{ category = "Pets & Farm", name = "Protected Smart Auto Sell, Auto Favorite, Eggs, Hats & Guns", description = "Auto Equip Best, Auto Claim Offline, 4 Smart Auto Sell modes with 7 layered protections, Auto Favorite rules, Auto Place/Hatch Eggs, Auto Hat Best Pets, Auto Buy/Equip Guns, Fence Upgrades, and Farm/Shop teleports." },
+				{ category = "Events", name = "Gold Mine Rift, Christmas Pass, Bosses, Index & Codes", description = "Auto Gold Mine Rift, coin-only Goblin Shop, Christmas Pass & Candy Shop, Stage Presents, Frost Weather, Sleigh Run Portal, paced Goblin King Boss, Gun Game Arena, Animal Index Trails, Free Chest, 12 verified promo codes + custom code, and equip-only Gun/Scope Skins." },
+				{ category = "Visuals", name = "Catch Drop Banners, Docked Status Pill & Discord Webhooks", description = "Non-overlapping top-right Catch Drop Banners with 2D creature portraits, compact bottom-center Docked Status Pill, live Boosts & Weather card, and rate-limited Discord Webhooks with catch/event/summary alerts." },
+				{ category = "Settings", name = "Feedback, Safety, 14-Target FPS Boost & Config Sharing", description = "In-game Feedback, Auto Execute, Auto Hide UI, Anti AFK, Auto Rejoin, Pause >1 Player, Timed Rejoin, 2x2 Rejoin/Server Hop/Low Hop/Unload buttons, 14-target reversible FPS Boost, White/Black Screen overlays, PHCFG1 Config Share, Interface & Config profiles." },
 			},
 		},
 	},
