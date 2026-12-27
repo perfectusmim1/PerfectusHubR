@@ -3,7 +3,7 @@
 -- Discord: https://discord.gg/TaMxHp6DJX
 
 return {
-	version = "1.7.0",
+	version = "1.8.0",
 	website = "https://perfectushub.vercel.app/",
 	discord = "https://discord.gg/TaMxHp6DJX",
 	pluaBaseUrl = "https://plua.vercel.app",
@@ -177,14 +177,15 @@ return {
 			placeNames = { [139459810995572] = "Main" },
 			status = "working",
 			category = "Anime / Simulator",
-			version = "v1.3.1",
+			version = "v2.0.0",
 			keyRequired = true,
-			description = "Full Pluent v1.0 hub for Anime Power 2 with Central Extensible Priority System, Full Auto Quests (Main/Trainer/Side/Secret), Hide Summon/Roll/Popup Animations, Sword Auto-Delete, Auto Farm, Hover Farm, Dungeons & Frooze Raid Arbiter, Gamemode Potion Freeze, Champions Fuse/Lock/Delete, World Gachas, Artifacts Crafting, Mounts, Remote Systems Opener, Multi-Webhooks, Colorized Live Status, Authentic In-Game Icons, Config Share & Reversible FPS Boost.",
+			description = "Full Pluent v2.1 hub for Anime Power 2 with Dedicated Drag-and-Drop Priority Tab (Feature, Coin Spending & Gamemode Priority), Live Data Tables (Active Quests, Star Info, Recent Hatches, Gacha Info), Draggable Mob & Quest Priority, Max Kill Time auto-skip, Auto Daily Quest, Hide Summon/Roll/Popup Animations, Dungeons & Frooze Raid Arbiter, Best Unlocked Star Summon, Never Fuse / Never Delete shields, World Gachas, Artifacts Crafting, Multi-Webhooks & Config Share.",
 			features = {
-				{ category = "Farm", name = "Auto Click, Auto Farm & Hover Farm", description = "4-island farming (25 enemies w/ real icons & difficulty colors), difficulty-aware Quest Target, Tween/Walk/Teleport, Perfect Position, Hover Farm, Auto Cast Abilities & calibrated melee reach." },
-				{ category = "Farm", name = "Full Auto Quests, Quest Priority & Upgrades", description = "End-to-end Auto Main/Trainer/Side/Secret Quests w/ Quest Priority & colorized live progress, Zone Unlock/Travel (anti-ping-pong), Holy/Ki/Cursed progressions, Rank Up w/ cap, Level Stats, Auto Attack upgrades & Best Team/Powers." },
-				{ category = "Modes", name = "Central Priority Arbiter (Dungeon & Raid)", description = "Global Activity Priority (Modes/Quests/Farm), future-ready Mode Priority w/ bidirectional preemption, scheduled Easy/Med/Hard rooms & timing slots, Raid key reserve & wave cap, and Snapshot & Restore." },
-				{ category = "Summon", name = "Champions, World Gachas, Hide Anims & Swords", description = "Instant Hide Summon/Roll/Drop Popups (100% restored on OFF/Unload), Auto Summon, Auto Lock Rare, Same-Zone Auto Fuse, protected Auto Delete, 4 World Gachas w/ anti-overshoot, Gacha Upgrade, Sword Fuse & native Sword Auto-Delete picker." },
+				{ category = "Farm", name = "Auto Click, Auto Farm, Max Kill Time & Mob Priority", description = "4-island farming (26 enemies w/ real icons & difficulty colors), Max Kill Time stuck-mob auto-skip, draggable zone-reactive Mob Priority, Tween/Walk/Teleport, Perfect Position, Hover Farm & Auto Cast Abilities." },
+				{ category = "Farm", name = "Live Quests Table, Draggable Quest Priority & Upgrades", description = "Live Active Quests table, draggable Quest Priority, Auto Main/Trainer/Side/Secret/Daily Quests, Zone Unlock/Travel, Holy/Ki/Cursed progressions, Rank Up w/ Pause In Gamemodes, Level Stats, Auto Attack upgrades & Best Team/Powers." },
+				{ category = "Modes", name = "Dungeon & Frooze Raid Arbiter", description = "Scheduled Easy/Med/Hard dungeons w/ room caps & timing slots, Frooze Raid w/ Open Raids With Keys toggle, key reserve & wave cap, stuck watchdog, and Snapshot & Restore." },
+				{ category = "Summon", name = "Star Info, Recent Hatches, Gacha Info & Swords", description = "Best Unlocked star zone, live Star Info & Recent Hatches tables, Never Fuse shield, Gacha Zones filter, Skip When Best Owned, live Gacha Info table, Hide Summon/Roll/Drop Popups, Delete Weaker Swords When Full w/ Never Delete & native Sword Auto-Delete." },
+				{ category = "Priority", name = "Drag-and-Drop Feature, Coin & Gamemode Priority", description = "Dedicated Priority tab with press-and-hold drag reordering for Feature Priority (Gamemodes/Quests/Auto Farm), Coin Spending Priority (Stars/Upgrades), Gamemode Priority, bidirectional preemption & Master Pause." },
 				{ category = "Shop", name = "Merchants, Gear, Artifacts, Mounts & Potion Freeze", description = "Real-icon Merchant & Black Market buyers, Best Gear/Aura/Avatar/Skin/Title equip, Artifacts Crafting, Mounts & Flight, 18 Tier I-III Potions & Gamemode Potion Freeze." },
 				{ category = "World", name = "Saved Position, Teleports, Remote Systems & Anim Speed", description = "Per-account anchor + Auto Return, 6 quick teleports, 16-menu Remote Systems Opener w/ [MAX] tracker, opt-in Animation Speed & Auto Discovery." },
 				{ category = "Rewards", name = "Quests/Inbox Claims & Multi-Webhooks", description = "Auto claim Quests & Inbox gifts (omits built-in AUTO Daily/Playtime/Achievements/Chests) plus granular per-category Discord Webhook routing." },
@@ -199,7 +200,7 @@ return {
 			placeNames = { [90511332275365] = "Main" },
 			status = "working",
 			category = "Incremental / Simulator",
-			version = "v1.2.0",
+			version = "v1.2.1",
 			keyRequired = true,
 			description = "Full Pluent v1.0 hub for Heaven Incremental with Smart Rotation Scheduler, Auto Climb Bridge, Upgrade Boards & Trees, Blood Contract, 13-Mine Crystal Farming, Soul Pit, Blood Pearl & Weak Spots, Midnight Vigil & Wraiths, Title Altar, Rebirth, Blood Moon Event, Drop Cards, Config Share & Reversible FPS Boost.",
 			features = {
