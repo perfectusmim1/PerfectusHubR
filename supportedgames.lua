@@ -178,7 +178,7 @@ return {
 			placeNames = { [139459810995572] = "Main" },
 			status = "working",
 			category = "Anime / Simulator",
-			version = "v1.2.0",
+			version = "v1.2.1",
 			keyRequired = true,
 			description = "Full Pluent v1.0 hub for Anime Power 2 with Full Auto Quests (Main/Trainer/Side/Secret), Hide Summon/Roll/Popup Animations, Sword Auto-Delete, Auto Farm, Hover Farm, Dungeons & Frooze Raid Arbiter, Gamemode Potion Freeze, Champions Fuse/Lock/Delete, World Gachas, Artifacts Crafting, Mounts, Remote Systems Opener, Multi-Webhooks, Authentic In-Game Icons, Config Share & Reversible FPS Boost.",
 			features = {
@@ -189,7 +189,7 @@ return {
 				{ category = "Summon", name = "Champions, World Gachas, Hide Anims & Swords", description = "Instant Hide Summon/Roll/Drop Popups (100% restored on OFF/Unload), Auto Summon, Auto Lock Rare, Same-Zone Auto Fuse, protected Auto Delete, 4 World Gachas w/ anti-overshoot, Gacha Upgrade, Sword Fuse & native Sword Auto-Delete picker." },
 				{ category = "Shop", name = "Merchants, Gear, Artifacts, Mounts & Potion Freeze", description = "Real-icon Merchant & Black Market buyers, Best Gear/Aura/Avatar/Skin/Title equip, Artifacts Crafting, Mounts & Flight, 18 Tier I-III Potions & Gamemode Potion Freeze." },
 				{ category = "World", name = "Saved Position, Teleports, Remote Systems & Anim Speed", description = "Per-account anchor + Auto Return, 6 quick teleports, 16-menu Remote Systems Opener w/ [MAX] tracker, opt-in Animation Speed & Auto Discovery." },
-				{ category = "Rewards", name = "Multi-Pass Claims & Multi-Webhooks", description = "Auto claim Quests, Achievements, Inbox, Playtime, Daily & Chests plus granular per-category Discord Webhook routing." },
+				{ category = "Rewards", name = "Quests/Inbox Claims & Multi-Webhooks", description = "Auto claim Quests & Inbox gifts (omits built-in AUTO Daily/Playtime/Achievements/Chests) plus granular per-category Discord Webhook routing." },
 				{ category = "Settings", name = "Feedback, Safety, FPS Boost & Config Share", description = "In-game Feedback, Anti-AFK, Auto Hide UI, Auto Rejoin, Timed Rejoin, Server Hop, reversible FPS Boost, White/Black Screen & PHCFG1 Config Share." },
 			},
 		},
