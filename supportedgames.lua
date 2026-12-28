@@ -3,7 +3,7 @@
 -- Discord: https://discord.gg/TaMxHp6DJX
 
 return {
-	version = "1.8.0",
+	version = "1.9.0",
 	website = "https://perfectushub.vercel.app/",
 	discord = "https://discord.gg/TaMxHp6DJX",
 	pluaBaseUrl = "https://plua.vercel.app",
@@ -211,6 +211,27 @@ return {
 				{ category = "Titles & Progress", name = "Title Altar, Rebirth & Blood Moon", description = "Background Title rolling w/ Luck Share, multi-slot Best Title equip, Auto Rebirth, Spiritfication, Everlasting Keys, Boss Prep & Blood Moon Event." },
 				{ category = "Rewards & Alerts", name = "Free Rewards, Potions, Drop Cards & Webhooks", description = "Daily/Gift/Free Board/Spins/Teddies claimers, all 6 Potions, World Teleports, top-right rare title drop cards & FIFO Discord Webhooks." },
 				{ category = "Settings", name = "Feedback, Safety, FPS Boost & Config Share", description = "In-game Feedback, Anti-AFK, Auto Hide UI, Auto Rejoin, Timed Rejoin, Server Hop, reversible 6-target FPS Boost, White/Black Screen & PHCFG1 Config Share." },
+			},
+		},
+		{
+			slug = "throw-food-for-animals",
+			name = "Throw Food For Animals",
+			universeId = 10766972131,
+			placeIds = { 120219252362013 },
+			placeNames = { [120219252362013] = "Main" },
+			status = "working",
+			category = "Simulator / Tycoon",
+			version = "v2.0.0",
+			keyRequired = true,
+			description = "Full Pluent v2.1 hub for Throw Food For Animals with Auto Throw & Perfect Meter, Auto Train & Cycle, 23 Biomes, 17 Rarities, 17+ Mutations, Countdown Clock & Firework Vault, Seasonal Auto-Gated Events, Eggs, Base Skins & 30 Trails, Smart Sell & Protection Engine, Catch Feed, FIFO Discord Webhooks, Reversible 9-Target FPS Boost, White/Black Screen & PHCFG1 Config Share.",
+			features = {
+				{ category = "Farming", name = "Auto Throw, Perfect Manual & Skip Reveal", description = "Cooldown-aware Auto Throw with Perfect Manual meter, Skip Reveal, Super/Cookie/Invitation/Sandwich toggles, Max Power / Selected Biome / Smart Event Zone / Smart Unindexed / Smart Deep Freeze targeting & Game Settings Sync." },
+				{ category = "Farming", name = "Auto Train, Upgrades, Eggs & Cycle Mode", description = "Auto Train with 2x Tap Bonus, Stand/Food (skips unreleased foods)/Fence (live max level & dynamic pricing) auto-upgrades, Auto Place Eggs, and mutex-locked Throw/Train Cycle Mode." },
+				{ category = "Animals", name = "Smart Sell, Protection & Auto Equip Best", description = "Single-pass dirty-cached Smart Engine with ultra-large aa-zz / scientific math, tie-safe Equip Best, Auto Favorite Keepers, Smart Plot Floor / Best Pet % / Custom Cutoff / All Unprotected sell modes, Rarity/Mutation/Species/Event/Egg/Huge/Unindexed shields & 5s double-click Sell All." },
+				{ category = "Events", name = "New Year, Seasonal Events, Skins & Trails", description = "Live Countdown Clock & Firework Vault claims (opt-in Shop Buy & Jump), Offline/Free Shop/Index Rewards claims, auto-gated Advent/Xmas Pass/Tree/Raffle/Deep Freeze/Snow Globe/Dreamland/Thanksgiving, Base Skins & 30 Index Trails." },
+				{ category = "Feed", name = "Catch Feed Overlay & FIFO Discord Webhooks", description = "Rarity-tinted top-right Catch Feed with optional 3D portraits, LRU dedup, FIFO rate-limited Discord Webhooks with 429 backoff, privacy-first Include Name toggle, Event Alerts & Timed Stat Reports." },
+				{ category = "World", name = "23-Biome Teleports & Player Utilities", description = "Plot, Stand, Shop, Sell, Trade Plaza, Countdown Clock, Firework Vault, Deep Freeze & all 23 searchable biomes with live icons, plus WalkSpeed, JumpPower, Fly (RightShift), Noclip, Infinite Jump, Ctrl+Click/Double-Tap TP, Saved Positions, Player TP, Hide Title & Player ESP." },
+				{ category = "Settings", name = "Feedback, Safety, FPS Boost & Config Share", description = "In-game PLua Feedback, Anti-AFK (18m AFK_Rejoin safe), Auto Hide UI, Auto Rejoin, Timed Rejoin, Server Hop, reversible 9-target FPS Boost (incl. Textures & Popups), White/Black Screen overlays & PHCFG1 Config Share." },
 			},
 		},
 	},
