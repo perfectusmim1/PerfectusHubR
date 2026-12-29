@@ -3,7 +3,7 @@
 -- Discord: https://discord.gg/TaMxHp6DJX
 
 return {
-	version = "1.10.0",
+	version = "1.11.0",
 	website = "https://perfectushub.vercel.app/",
 	discord = "https://discord.gg/TaMxHp6DJX",
 	pluaBaseUrl = "https://plua.vercel.app",
@@ -254,6 +254,28 @@ return {
 				{ category = "Economy", name = "Shops, Auto Craft, Rewards & Promo Codes", description = "Fail-closed Coin/Raid/Event Shop buyers with live stock table, Auto Craft, Item Utility, 14-category Auto Claim Rewards (incl. Meme Token choice & Dexter Pass) with checklist table, and Promo Code Redeemer." },
 				{ category = "World", name = "AFK World, Teleports & Native Perf Sync", description = "AFK World enter/return/auto re-enter & Like Luck claim, Lobby Quick Teleports, Saved Position anchor, Remote UI Openers, Move Mod/Fly/Noclip/Hide Title, Native Performance Settings & Auto Discovery Watcher." },
 				{ category = "Webhooks & Settings", name = "Discord Webhooks, Safety, FPS Boost & Config Share", description = "Queued Discord alerts, in-game Feedback, Anti-AFK, Auto Execute, Auto Hide UI, Auto Rejoin, Server Hop/Low Hop, reversible FPS Boost, White/Black Screen overlays & PHCFG1 Config Share." },
+			},
+		},
+		{
+			slug = "chop-a-tree-and-grow-an-egg",
+			name = "Chop a Tree and Grow an Egg",
+			universeId = 10774649708,
+			placeIds = { 86473586185495 },
+			placeNames = { [86473586185495] = "Main" },
+			status = "working",
+			category = "Simulator / Farming",
+			version = "v1.0.0",
+			keyRequired = true,
+			description = "Full Pluent v2.1 hub for Chop a Tree and Grow an Egg with Auto Chop (Auto Best / Manual Zones Z1-Z29), Fluid Mount-Aware Walk, Force Boost Train Override, Free Train Multiplier Pops, Full Egg Pipeline (Feed, Take by Egg Level 1-29, Place in Pen, Auto Hatch), Safe Auto Sell, Upgrades, Events, Optional Priority Tab, ESP, High-Contrast Drop Cards, Discord Webhooks, Config Share & Reversible FPS Boost.",
+			features = {
+				{ category = "Chop", name = "Auto Chop, Zones & Fluid Mount-Aware Walk", description = "Force-matched Auto Best & Manual Zones (Z1-Z29), mutation/giant targeting, Forest Curtain return guard via native Base/Trees travel, dual-height fence jumping, 360-degree corner escape, Tween (16-48) & Anti-Pullback Guard." },
+				{ category = "Chop", name = "Auto Train, Multiplier Pops & Force Boost Override", description = "Auto Train Force, free x1.8/x2.3/Lucky TrainPop auto-clicker, Override Train on Force Boost (x2/x5), Alternate Chop/Train scheduler, Strength Potions & optional PvP defense." },
+				{ category = "Eggs", name = "Full Egg Pipeline (Feed, Take Lv 1-29, Place & Hatch)", description = "Prompt-verified Auto Feed with Giant/Mutated shields, Auto Take at exact Target Egg Level (Lv 1-29), gate-aligned Auto Place Eggs in Pen, Auto Hatch, safe top-K Auto Sell & Mutation Garden." },
+				{ category = "Upgrades", name = "Cash Upgrades, Axes, Rewards & Promo Codes", description = "Training Log, Incubators, Pen, Trails, Shop Mounts (no Robux), Time Points Axes, 5s Auto Claim Quests/Daily/Group/Index & Promo Code redeemer." },
+				{ category = "Events", name = "Holiday, Giant Tree & World Events", description = "Chocolate Trees, free Holiday Wheel spins, Holiday Goblin (Give/Collect), Giant Tree, Christmas Shop, Moon Egg, Reindeer Rescue & Admin Live Gifts." },
+				{ category = "Visuals", name = "Pooled ESP, Drop Cards & Discord Webhooks", description = "Tree/Fruit/Egg/Carrier ESP, opaque high-contrast top-right Drop Cards, Mutation Server Hop & FIFO Discord Webhooks." },
+				{ category = "Priority", name = "Optional Drag-and-Drop Priority System", description = "Opt-in Priority tab (OFF by default) with reorderable Task, Cash, and Time Points queues, task interruption, currency saving & master pause." },
+				{ category = "Settings", name = "Feedback, Safety, FPS Boost & Config Share", description = "In-game Feedback, Anti-AFK, Auto Hide UI, Auto Rejoin, Timed Rejoin, Server Hop/Low Hop, reversible FPS Boost, White/Black Screen overlays & PHCFG1 Config Share." },
 			},
 		},
 	},
