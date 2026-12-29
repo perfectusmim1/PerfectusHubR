@@ -3,7 +3,7 @@
 -- Discord: https://discord.gg/TaMxHp6DJX
 
 return {
-	version = "1.9.0",
+	version = "1.10.0",
 	website = "https://perfectushub.vercel.app/",
 	discord = "https://discord.gg/TaMxHp6DJX",
 	pluaBaseUrl = "https://plua.vercel.app",
@@ -232,6 +232,28 @@ return {
 				{ category = "Feed", name = "Catch Feed Overlay & FIFO Discord Webhooks", description = "Rarity-tinted top-right Catch Feed with optional 3D portraits, LRU dedup, FIFO rate-limited Discord Webhooks with 429 backoff, privacy-first Include Name toggle, Event Alerts & Timed Stat Reports." },
 				{ category = "World", name = "23-Biome Teleports & Player Utilities", description = "Plot, Stand, Shop, Sell, Trade Plaza, Countdown Clock, Firework Vault, Deep Freeze & all 23 searchable biomes with live icons, plus WalkSpeed, JumpPower, Fly (RightShift), Noclip, Infinite Jump, Ctrl+Click/Double-Tap TP, Saved Positions, Player TP, Hide Title & Player ESP." },
 				{ category = "Settings", name = "Feedback, Safety, FPS Boost & Config Share", description = "In-game PLua Feedback, Anti-AFK (18m AFK_Rejoin safe), Auto Hide UI, Auto Rejoin, Timed Rejoin, Server Hop, reversible 9-target FPS Boost (incl. Textures & Popups), White/Black Screen overlays & PHCFG1 Config Share." },
+			},
+		},
+		{
+			slug = "meme-defense",
+			name = "Meme Defense",
+			universeId = 6535529053,
+			placeIds = { 84239731451245, 102562673738774, 122987845210825 },
+			placeNames = { [84239731451245] = "Lobby", [102562673738774] = "AFK World", [122987845210825] = "Match" },
+			status = "working",
+			category = "Tower Defense",
+			version = "v1.1.0",
+			keyRequired = true,
+			description = "Full Pluent v2.1 hub for Meme Defense (Lobby, AFK World & Match) with Per-Map Placement Blueprints (1-Click Board Snapshot, Character/Mouse Capture, 3D Preview Markers, PHMAP1 Share), Hybrid Blueprint -> Smart Auto Place v2 (Role-Aware Farms/Buffs/Hill/BoostZone), Drag-and-Drop Mode Priority & Auto Scheduler (Story, Infinite, Raids, Challenges, Jupiter 2011 Event, Invasion Rift, Meme Rift, Tournament, Sandbox), JJK Raid Auto Skill Check, Hybrid Macro Engine (PHMAC1/JSON + Macro->Layout Bridge), Banner Sniper, Pool-Aware Trait & Rank Rerollers, Coin/Raid/Event Shops, Auto Craft, Auto Claim Rewards, AFK World & Config Share.",
+			features = {
+				{ category = "Play", name = "Mode Priority & Auto Scheduler", description = "Drag-and-drop priority queueing with instant Auto Story, Infinite, Raid, Challenges, Jupiter 2011 Event, Invasion Rift Watcher, Meme Rift, Tournament, Per-Mode Team Swap, Live Preemption, and Sandbox Launcher." },
+				{ category = "Play", name = "Smart Auto Play v2 & Wave Control", description = "Hybrid Blueprint / Smart Auto Place v2 (outer-ground Farms, Attack-cluster Buffs, Hill & BoostZone priority), Auto Upgrade w/ Cash Reserve, Auto Targeting, Boss/Ready Abilities, Auto Vote Start/Skip, JJK Raid Auto Skill Check & Sandbox Live Controls." },
+				{ category = "Play", name = "Per-Map Placement Blueprints (Map Layouts)", description = "Per-map named unit placement configs with 1-click Snapshot Current Board, Add Spot at Character/Mouse (Keybind), drag-and-drop spot priority, live spots table, reversible 3D neon preview markers & shareable PHMAP1 export/import." },
+				{ category = "Macro", name = "Hybrid Macro Engine & Blueprint Bridge", description = "Wave/Cash/Time hybrid playback, recording with Undo & Vote Ready/Sell All capture, stage-assigned Macro Library, Convert Macro Placements -> Map Layout bridge & JSON/PHMAC1 import/export." },
+				{ category = "Summon", name = "Auto Summon, Banner Sniper & Protected Rerolls", description = "Ticket/Gem Reserve Auto Summon, Banner Sniper w/ Mythical auto-pick, Equip Best & Team Slots, protected Auto Lock/Fav/Sell/Feed, Attack/Farm/Buff Pool-Aware Trait Reroller, Stat Potential Rank Reroller (w/ Stat Lock & Dice Reserve) & Evolve/Curse." },
+				{ category = "Economy", name = "Shops, Auto Craft, Rewards & Promo Codes", description = "Fail-closed Coin/Raid/Event Shop buyers with live stock table, Auto Craft, Item Utility, 14-category Auto Claim Rewards (incl. Meme Token choice & Dexter Pass) with checklist table, and Promo Code Redeemer." },
+				{ category = "World", name = "AFK World, Teleports & Native Perf Sync", description = "AFK World enter/return/auto re-enter & Like Luck claim, Lobby Quick Teleports, Saved Position anchor, Remote UI Openers, Move Mod/Fly/Noclip/Hide Title, Native Performance Settings & Auto Discovery Watcher." },
+				{ category = "Webhooks & Settings", name = "Discord Webhooks, Safety, FPS Boost & Config Share", description = "Queued Discord alerts, in-game Feedback, Anti-AFK, Auto Execute, Auto Hide UI, Auto Rejoin, Server Hop/Low Hop, reversible FPS Boost, White/Black Screen overlays & PHCFG1 Config Share." },
 			},
 		},
 	},
