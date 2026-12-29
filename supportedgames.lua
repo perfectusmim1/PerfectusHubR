@@ -3,7 +3,7 @@
 -- Discord: https://discord.gg/TaMxHp6DJX
 
 return {
-	version = "1.11.0",
+	version = "1.12.0",
 	website = "https://perfectushub.vercel.app/",
 	discord = "https://discord.gg/TaMxHp6DJX",
 	pluaBaseUrl = "https://plua.vercel.app",
@@ -276,6 +276,28 @@ return {
 				{ category = "Visuals", name = "Pooled ESP, Drop Cards & Discord Webhooks", description = "Tree/Fruit/Egg/Carrier ESP, opaque high-contrast top-right Drop Cards, Mutation Server Hop & FIFO Discord Webhooks." },
 				{ category = "Priority", name = "Optional Drag-and-Drop Priority System", description = "Opt-in Priority tab (OFF by default) with reorderable Task, Cash, and Time Points queues, task interruption, currency saving & master pause." },
 				{ category = "Settings", name = "Feedback, Safety, FPS Boost & Config Share", description = "In-game Feedback, Anti-AFK, Auto Hide UI, Auto Rejoin, Timed Rejoin, Server Hop/Low Hop, reversible FPS Boost, White/Black Screen overlays & PHCFG1 Config Share." },
+			},
+		},
+		{
+			slug = "throw-an-egg-into-space",
+			name = "Throw An Egg Into Space",
+			universeId = 10775691788,
+			placeIds = { 128516664027669 },
+			placeNames = { [128516664027669] = "Main" },
+			status = "working",
+			category = "Simulator / RNG",
+			version = "v1.0.1",
+			keyRequired = true,
+			description = "Full Pluent v2.1 hub for Throw An Egg Into Space with Frame Perfect Auto Throw (Overcharge, Lucky Throw, Skip Hatch), Auto Curl & instant 2x Boost Bubbles, Train/Toss Cycle, Starfall Walk & Meteor Dodge, Free Egg/Lawn Drops/Advent, Pen & Hatch, Safe-by-Default Auto Sell, Upgrades, Rebirth, Daily/Weekly/Gift Quests, Promo Codes, Reversible FPS Boost, Top-Right Drop Feed, Discord Webhooks & Config Share.",
+			features = {
+				{ category = "Throw", name = "Auto Throw, Frame Perfect Meter & Modifiers", description = "Frame Perfect (100%), Perfect (95%), Great (80%) & Natural Random meter timing with Overcharge, Lucky Throw (ZapLuck-safe), pass-gated Triple Toss, Skip Hatch Animation & Auto Complete Tutorial." },
+				{ category = "Throw", name = "Auto Curl, 2x Boost Bubbles & Train/Toss Cycle", description = "Clean curl bar seating, instant event-driven 2x CurlBubble popping, interleaved Train/Toss Cycle scheduler & reserve-aware Auto Buy Curl Bars / Trails." },
+				{ category = "Events", name = "Starfall Walk & Dodge, Free Egg & Drops", description = "Priority Starfall event runner that walks naturally onto falling star rings, taps for bonus, and dodges red meteor zones, plus Free Egg, Lawn Drops & free Advent/Xmas gifts." },
+				{ category = "Pets", name = "Pen Management, Hatching & Cash-Only Slots", description = "Auto Collect Pen Cash, Auto Equip Best (5.6s cooldown), O(N) Auto Place Best Bag Pets, ReadyAt Auto Hatch, cash-only Auto Buy +1 Equip Slot (<26) & Auto Mecha Hatch/Place." },
+				{ category = "Pets", name = "Safe-by-Default Auto Sell & Inventory Table", description = "Fail-closed Auto Sell protecting favorites, equipped, mutations, weight, odds & top-N income pets with Preview, 5s double-click confirm, live Top Pets table & Heart Above Odds." },
+				{ category = "Upgrades", name = "Cash Reserve Upgrades, Rebirth, Quests & Codes", description = "Reserve-aware cheapest Upgrades & capped Auto Rebirth, Auto Claim Daily/Weekly/Week-Point Gifts/Achievements/Index/Offline/VIP/Forever/Mail & live Auto Redeem Codes." },
+				{ category = "Visuals", name = "Settings Sync, Teleports, Drop Feed & Webhooks", description = "Bidirectional game settings sync (incl. SkipWeakHatch 1K-1B), quick teleports, Saved Position + Auto Return, Hide Title, top-right Drop Feed & FIFO Discord Webhooks." },
+				{ category = "Settings", name = "Feedback, Safety, FPS Boost & Config Share", description = "In-game Feedback, Anti-AFK, Auto Hide UI, Auto Rejoin, Timed Rejoin, Server Hop/Low Hop, reversible 14-target FPS Boost, White/Black Screen overlays & PHCFG1 Config Share." },
 			},
 		},
 	},
